@@ -6,7 +6,7 @@ interface Transactable {
 }
 
 abstract class Account implements Transactable {
-    private final String holder;                 // encapsulation
+    private final String holder;                 
     private double balance;
     private final List<String> history = new ArrayList<>();
 
@@ -16,7 +16,7 @@ abstract class Account implements Transactable {
     public double getBalance() { return balance; }
     public List<String> getHistory() { return Collections.unmodifiableList(history); }
 
-    protected abstract double minimumBalance();  // abstraction
+    protected abstract double minimumBalance();  
 
     @Override
     public void deposit(double amount) {
@@ -69,7 +69,7 @@ public class BankingSystem {
             System.out.print("Type (1.Savings 2.Current): ");
             String type = sc.nextLine().trim().toLowerCase();
             if (type.equals("1") || type.equals("savings")) {
-                acc = new SavingsAccount(name);          // polymorphism
+                acc = new SavingsAccount(name);          
             } else if (type.equals("2") || type.equals("current")) {
                 acc = new CurrentAccount(name);
             } else {
