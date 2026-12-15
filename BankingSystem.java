@@ -1,31 +1,23 @@
 import java.util.*;
+
 interface Transactable {
     void deposit(double amount);
     void withdraw(double amount);
 }
+
 abstract class Account implements Transactable {
     private final String holder;                 // encapsulation
     private double balance;
     private final List<String> history = new ArrayList<>();
 
-    Account(String holder)
-    {
-    this.holder = holder;
-    }
+    Account(String holder) { this.holder = holder; }
 
-    public String getHolder()
-    { 
-    return holder; 
-    }
-    public double getBalance() 
-    { 
-    return balance; 
-    }
-    public List<String> getHistory() 
-    {  
-    return Collections.unmodifiableList(history);
-    }
-    protected abstract double minimumBalance();  
+    public String getHolder() { return holder; }
+    public double getBalance() { return balance; }
+    public List<String> getHistory() { return Collections.unmodifiableList(history); }
+
+    protected abstract double minimumBalance();  // abstraction
+
     @Override
     public void deposit(double amount) {
         check(amount);
@@ -63,11 +55,28 @@ class CurrentAccount extends Account {
 public class BankingSystem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Account holder name: ");
-        String name = sc.nextLine();
-        System.out.print("Type (1.Savings 2.Current): ");
-        Account acc = sc.nextLine().trim().equals("1")
-                ? new SavingsAccount(name) : new CurrentAccount(name);  
+        String name = "";
+        while (!name.matches("[A-Za-z]+( [A-Za-z]+)*")) {
+            System.out.print("Account holder name: ");
+            name = sc.nextLine().trim();
+            if (!name.matches("[A-Za-z]+( [A-Za-z]+)*")) {
+                System.out.println("Name must contain letters and spaces only");
+            }
+        }
+
+        Account acc = null;
+        while (acc == null) {
+            System.out.print("Type (1.Savings 2.Current): ");
+            String type = sc.nextLine().trim().toLowerCase();
+            if (type.equals("1") || type.equals("savings")) {
+                acc = new SavingsAccount(name);          // polymorphism
+            } else if (type.equals("2") || type.equals("current")) {
+                acc = new CurrentAccount(name);
+            } else {
+                System.out.println("Enter 1 or 2");
+            }
+        }
+        System.out.println(acc.getClass().getSimpleName() + " created for " + acc.getHolder());
 
         while (true) {
             System.out.println("\n1.Deposit 2.Withdraw 3.Balance 4.History 5.Exit");
